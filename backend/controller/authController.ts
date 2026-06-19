@@ -12,7 +12,7 @@ export const authController = {
             return res.status(401).json({error: "Invalid username or password"});
         }
 
-        const token = jwt.sign({id: user.id, username: user.username}, process.env.SECRET_KEY!, {expiresIn: "1h"});
+        const token = jwt.sign({id: user.id, username: user.username, role: user.role}, process.env.SECRET_KEY!, {expiresIn: "1h"});
         
         res.status(200).json({token});
     },

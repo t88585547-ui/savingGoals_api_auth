@@ -1,7 +1,7 @@
 import sqlite3 from "sqlite3";
 import { open, Database } from "sqlite";
 
-let db: Database
+export let db: Database
 export const connectDatabase = async () => {
     if (db) return db;
 
@@ -17,7 +17,10 @@ export const connectDatabase = async () => {
             targetAmount REAL NOT NULL,
             currentAmount REAL NOT NULL DEFAULT 0,
             imageUrl TEXT,
-            date TEXT NOT NULL
+            date TEXT NOT NULL,
+            user_id INTEGER,
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+
         )    
     `)
 
@@ -26,7 +29,7 @@ export const connectDatabase = async () => {
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT NOT NULL UNIQUE,
             password TEXT NOT NULL,
-            role TEXT NOT NULL DEFAULT 'user
+            role TEXT NOT NULL DEFAULT 'user'
         )
     `)
 
@@ -34,5 +37,3 @@ export const connectDatabase = async () => {
 
     return db;
 }
-
-export { db };

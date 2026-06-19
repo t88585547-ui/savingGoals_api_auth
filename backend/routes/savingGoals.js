@@ -1,9 +1,12 @@
 import express from "express";
 import { savingGoalsController } from "../controller/savingGoalsController.js";
+import { authMiddleware } from "../middleware/authMiddleware.js";
 const savingGoalsRouter = express.Router();
+savingGoalsRouter.use(authMiddleware);
 savingGoalsRouter.get('/getAll', savingGoalsController.getAll);
-savingGoalsRouter.put('/create', savingGoalsController.create);
+savingGoalsRouter.post('/create', savingGoalsController.create);
 savingGoalsRouter.post('/update/addCurrentAmount/:id', savingGoalsController.addCurrentAmount);
 savingGoalsRouter.post('/update/minusCurrentAmount/:id', savingGoalsController.minusCurrentAmount);
+savingGoalsRouter.delete('/delete/:id', savingGoalsController.delete);
 export default savingGoalsRouter;
 //# sourceMappingURL=savingGoals.js.map
