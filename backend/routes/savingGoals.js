@@ -5,6 +5,7 @@ const savingGoalsRouter = express.Router();
 savingGoalsRouter.use(authMiddleware);
 savingGoalsRouter.get('/getAll', savingGoalsController.getAll);
 savingGoalsRouter.post('/create', savingGoalsController.create);
+savingGoalsRouter.put('/update/:id', savingGoalsController.update);
 savingGoalsRouter.post('/update/addCurrentAmount/:id', savingGoalsController.addCurrentAmount);
 savingGoalsRouter.post('/update/minusCurrentAmount/:id', savingGoalsController.minusCurrentAmount);
 savingGoalsRouter.delete('/delete/:id', savingGoalsController.delete);

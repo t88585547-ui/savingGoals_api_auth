@@ -17,6 +17,19 @@ export const getSavingGoals = {
         );
     },
 
+    update: async (id: number, name: string, targetAmount: number, currentAmount: number, date: string, userId: number, role: string) => {
+        if (role === 'admin') {
+            return await db.run(
+                "UPDATE savingGoal SET name = ?, targetAmount = ?, currentAmount = ?, date = ? WHERE id = ?",
+                [name, targetAmount, currentAmount, date, id]
+            );
+        }
+        return await db.run(
+            "UPDATE savingGoal SET name = ?, targetAmount = ?, currentAmount = ?, date = ? WHERE id = ? AND user_id = ?",
+            [name, targetAmount, currentAmount, date, id, userId]
+        );
+    },
+
     // 3. การอัปเดต/แก้ไขเงิน
     addCurrentAmount: async (id: number, currentAmount: number, userId: number, role: string) => {
         if (role === 'admin') {

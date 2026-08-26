@@ -38,6 +38,29 @@ export const savingGoalsController = {
             res.status(500).json({ error: "failed to create", details: error.message });
         }
     },
+    update: async (req: Request, res: Response) => {
+        try {
+            const userId = (req as any).user.id;
+            const role = (req as any).user.role;
+            const { id } = req.params;
+            const { name, targetAmount, currentAmount, date } = req.body;
+
+            if (!name || Number(targetAmount) <= 0 || Number(currentAmount) < 0 || !date) {
+                return res.status(400).json({ error: "Invalid goal data" });
+            }
+
+            const result = await getSavingGoals.update(
+                Number(id), name.trim(), Number(targetAmount), Number(currentAmount), date, userId, role
+            );
+
+            if (result.changes === 0) {
+                return res.status(403).json({ error: "Access denied or Goal not found" });
+            }
+            res.status(200).json({ message: "updated successfully" });
+        } catch (error) {
+            res.status(500).json({ error: "failed to update" });
+        }
+    },
     addCurrentAmount: async (req: Request, res: Response) => {
         try { 
             const userId = (req as any).user.id;
